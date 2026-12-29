@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Fat Reels | Indian Wedding Content Creator</title>
+<meta name="description" content="Wedding reels, photography and highlight films for big fat Indian weddings — Haldi, Mehendi, Sangeet, Pheras and more.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2a0710;            /* deep maroon */
+  --bg2:#3a0c18;
+  --surface:#4a1220;
+  --border:rgba(212,162,76,.28);
+  --gold:#d4a24c;
+  --gold2:#f0cf8a;
+  --marigold:#f08a24;
+  --rose:#c2315a;
+  --cream:#fff4e0;
+  --muted:#d9bfa6;
+  --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--cream);font-family:Poppins,sans-serif;line-height:1.65;overflow-x:hidden}
+.container{max-width:var(--max);margin:auto;padding:0 18px}
+section{padding:44px 0}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+
+/* toran strip on top */
+.toran{height:10px;background:
+  radial-gradient(circle at 10px 0,var(--marigold) 5px,transparent 6px) 0 0/20px 10px repeat-x,
+  linear-gradient(var(--gold),var(--gold)) 0 0/100% 2px no-repeat;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:99;background:rgba(42,7,16,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .container{display:flex;justify-content:space-between;align-items:center;padding:14px 22px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;color:var(--gold2);letter-spacing:.02em}
+.brand span{color:var(--marigold)}
+nav .links a{color:var(--cream);text-decoration:none;margin-left:20px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+nav .links a:hover{color:var(--gold2)}
+
+/* HERO */
+.hero{
+  min-height:78vh;display:flex;align-items:center;text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(240,138,36,.22),transparent 60%),
+    radial-gradient(ellipse at 50% 100%,rgba(194,49,90,.25),transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4l20 20-20 20L4 24z' fill='none' stroke='%23d4a24c' stroke-opacity='.13' stroke-width='1'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23d4a24c' fill-opacity='.12'/%3E%3C/svg%3E");
+}
+.hero-inner{max-width:780px;margin:auto}
+.shubh{font-family:'Cormorant Garamond',serif;color:var(--marigold);font-size:1.15rem;letter-spacing:.2em;margin-bottom:10px}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.28em;font-size:.72rem;margin-bottom:14px}
+h1{font-size:4.4rem;line-height:1.02;color:var(--gold2)}
+h1 em{color:var(--cream);font-style:italic;font-weight:500}
+.lead{margin:20px auto 0;color:var(--muted);max-width:620px}
+.btns{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 28px;border-radius:999px;text-decoration:none;font-size:.88rem;font-weight:500;letter-spacing:.05em;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,var(--gold),var(--marigold));color:#2a0710;font-weight:600}
+.secondary{border:1px solid var(--gold);color:var(--gold2)}
+
+/* ornament divider */
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin-bottom:26px}
+.orn::before,.orn::after{content:'';height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.section-title{font-size:2.8rem;text-align:center;color:var(--gold2);margin-bottom:8px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:34px;font-size:.92rem}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:18px;text-align:center;padding:24px 12px}
+.metric h3{color:var(--marigold);font-size:2.1rem}
+.metric p{color:var(--muted);font-size:.85rem}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.service{background:linear-gradient(160deg,var(--surface),var(--bg2));border:1px solid var(--border);border-radius:20px;padding:24px}
+.service h3{font-size:1.45rem;color:var(--gold2);margin-bottom:6px}
+.service p{color:var(--muted);font-size:.9rem}
+
+/* EVENTS */
+.events{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.event{padding:11px 22px;border:1px solid var(--gold);border-radius:999px;color:var(--cream);font-size:.9rem;background:rgba(212,162,76,.07)}
+
+/* WORK CARDS */
+.work-list{display:flex;flex-direction:column;gap:20px}
+.work-card{background:linear-gradient(160deg,var(--surface),var(--bg2));border:1px solid var(--border);border-radius:22px;padding:14px;overflow:hidden}
+.work-grid{display:grid;grid-template-columns:340px 1fr;gap:30px;align-items:center}
+.video-wrap{width:340px;max-width:100%;position:relative;border-radius:14px;overflow:hidden;background:#000;margin:0 auto}
+.video-wrap::before{content:'';display:block;padding-bottom:177.78%}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;display:block}
+.work-info{min-width:0;padding:6px 10px}
+.work-info h3{font-size:1.7rem;color:var(--gold2);margin-bottom:6px}
+.work-info p{color:var(--muted);font-size:.92rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{padding:4px 12px;border-radius:999px;background:rgba(240,138,36,.14);color:var(--gold2);font-size:.72rem;border:1px solid rgba(240,138,36,.3)}
+.empty{text-align:center;color:var(--muted);padding:50px 20px;border:1px dashed var(--border);border-radius:20px}
+
+/* CONTACT */
+.contact{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(194,49,90,.25),transparent 65%)}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.contact-links a{padding:13px 22px;border-radius:999px;background:var(--surface);border:1px solid var(--gold);color:var(--cream);text-decoration:none;font-size:.9rem}
+.contact-links a:hover{background:var(--gold);color:#2a0710}
+.muted{color:var(--muted)}
+footer{text-align:center;padding:24px 18px 34px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{min-height:auto;padding:36px 0 28px}
+  h1{font-size:2.7rem}
+  section{padding:28px 0}
+  .section-title{font-size:2.1rem}
+  .section-sub{margin-bottom:22px}
+  .metrics{grid-template-columns:repeat(2,1fr);gap:12px}
+  .metric{padding:16px 8px}.metric h3{font-size:1.6rem}
+  .work-grid{grid-template-columns:1fr;gap:12px}
+  .video-wrap{width:100%}
+  .work-info h3{font-size:1.35rem}
+  nav .container{padding:12px 16px}
+  nav .links a{margin-left:12px;font-size:.7rem}
+  .brand{font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   ✏️  CONFIG — edit everything for the wedding site here
+═══════════════════════════════════════════════════════ */
+const PROFILE={
+  brand:"Big Fat Reels",
+  bio:"Reels, photographs and highlight films that capture the dhol, the dance, the tears and the tamasha of big fat Indian weddings.",
+  phone:"+918279923067",
+  email:"surbhisaini1728@gmail.com",
+  instagram:"https://www.instagram.com/big.fat.reels/",
+  whatsapp:"https://wa.me/918279923067"
+};
+
+/* Numbers shown under the hero — change to your real numbers */
+const METRICS=[
+  ["50+","Weddings Covered"],
+  ["500+","Reels Delivered"],
+  ["48 hrs","Teaser Turnaround"],
+  ["Pan India","Destination Ready"]
+];
+
+const SERVICES=[
+  ["🎬","Wedding Reels","Scroll-stopping reels from every ritual, edited to trending audio and delivered fast."],
+  ["📸","Candid Photography","Natural, emotional moments of the couple, family and every guest in between."],
+  ["🎞️","Highlight Films","A cinematic story of the whole celebration — from haldi to vidaai."],
+  ["⚡","Same-Day Teasers","A sneak peek ready while the baraat is still dancing."]
+];
+
+const EVENTS=["🌼 Haldi","🪔 Mehendi","🎶 Sangeet","🐎 Baraat","🔥 Pheras","💍 Engagement","🥂 Reception","👰 Pre-Wedding"];
+
+/* Vimeo reels — v = Vimeo video ID. Add t (title), c (caption) and tags whenever you like */
+const PORTFOLIO=[
+  {v:"1258558614",t:"Wedding Reel 01",c:"",tags:[]},
+  {v:"1258558619",t:"Wedding Reel 02",c:"",tags:[]},
+  {v:"1258558858",t:"Wedding Reel 03",c:"",tags:[]},
+  {v:"1258558021",t:"Wedding Reel 04",c:"",tags:[]},
+  {v:"1258558143",t:"Wedding Reel 05",c:"",tags:[]},
+  {v:"1258558018",t:"Wedding Reel 06",c:"",tags:[]},
+  {v:"1258558174",t:"Wedding Reel 07",c:"",tags:[]},
+  {v:"1258558020",t:"Wedding Reel 08",c:"",tags:[]},
+  {v:"1258558019",t:"Wedding Reel 09",c:"",tags:[]},
+  {v:"1258558525",t:"Wedding Reel 10",c:"",tags:[]},
+  {v:"1258558330",t:"Wedding Reel 11",c:"",tags:[]},
+  {v:"1258558634",t:"Wedding Reel 12",c:"",tags:[]},
+  {v:"1258558464",t:"Wedding Reel 13",c:"",tags:[]},
+  {v:"1258558556",t:"Wedding Reel 14",c:"",tags:[]},
+  {v:"1258558205",t:"Wedding Reel 15",c:"",tags:[]},
+  {v:"1258558155",t:"Wedding Reel 16",c:"",tags:[]},
+  {v:"1258558785",t:"Wedding Reel 17",c:"",tags:[]},
+  {v:"1258558861",t:"Wedding Reel 18",c:"",tags:[]},
+  {v:"1258558415",t:"Wedding Reel 19",c:"",tags:[]}
+  // {v:"",t:"Couple names — Function",c:"Short caption",tags:["sangeet","dance"]},
+];
+</script>
+
+<div class="toran"></div>
+
+<nav>
+  <div class="container">
+    <span class="brand">Big Fat <span>Reels</span></span>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#reels">Reels</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="shubh">॥ शुभ विवाह ॥</div>
+      <div class="kicker">Indian Wedding Content Creator</div>
+      <h1>Every <em>big fat</em> moment, <br>made into a reel.</h1>
+      <p class="lead" id="bio"></p>
+      <div class="btns">
+        <a href="#reels" class="btn primary">View Our Work</a>
+        <a href="#contact" class="btn secondary">Book Your Wedding</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="metrics" id="metrics"></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="orn">✦</div>
+    <h2 class="section-title">What We Create</h2>
+    <p class="section-sub">Wedding content built for Instagram, family WhatsApp groups and memories that last.</p>
+    <div class="services" id="servicesGrid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="orn">✦</div>
+    <h2 class="section-title">Every Function Covered</h2>
+    <p class="section-sub">From the first haldi smear to the last vidaai tear.</p>
+    <div class="events" id="events"></div>
+  </div>
+</section>
+
+<section id="reels">
+  <div class="container">
+    <div class="orn">✦</div>
+    <h2 class="section-title">Wedding Stories</h2>
+    <p class="section-sub">A few of the celebrations we've had the joy of capturing.</p>
+    <div class="work-list" id="workList"></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="orn">✦</div>
+    <h2 class="section-title">Let's Make Your Wedding Unforgettable</h2>
+    <p class="muted">Now booking weddings, destination celebrations and pre-wedding shoots.</p>
+    <div class="contact-links">
+      <a id="callLink">📞 Call</a>
+      <a id="waLink">💬 WhatsApp</a>
+      <a id="emailLink">✉️ Email</a>
+      <a id="igLink" target="_blank" rel="noopener">📷 @big.fat.reels</a>
+    </div>
+  </div>
+</section>
+
+<footer>© Big Fat Reels · Made with ❤️ for Indian weddings</footer>
+
+<script>
+/* ── init ── */
+document.getElementById("bio").textContent = PROFILE.bio;
+document.getElementById("metrics").innerHTML = METRICS.map(m=>`<div class="metric"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join("");
+document.getElementById("servicesGrid").innerHTML = SERVICES.map(s=>`<div class="service"><h3>${s[0]} ${s[1]}</h3><p>${s[2]}</p></div>`).join("");
+document.getElementById("events").innerHTML = EVENTS.map(e=>`<span class="event">${e}</span>`).join("");
+document.getElementById("callLink").href  = `tel:${PROFILE.phone}`;
+document.getElementById("emailLink").href = `mailto:${PROFILE.email}`;
+document.getElementById("waLink").href    = PROFILE.whatsapp;
+document.getElementById("igLink").href    = PROFILE.instagram;
+
+/* ── reels ── */
+function renderReels(){
+  const el = document.getElementById("workList");
+  if(!PORTFOLIO.length){ el.innerHTML = `<div class="empty">Wedding reels coming soon ✨</div>`; return; }
+  el.innerHTML = PORTFOLIO.map(item=>`
+    <div class="work-card">
+      <div class="work-grid">
+        <div class="video-wrap">
+          <iframe src="https://player.vimeo.com/video/${item.v}?title=0&byline=0&portrait=0&color=d4a24c"
+            allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="work-info">
+          <h3>${item.t}</h3>
+          ${item.c?`<p>${item.c}</p>`:''}
+          ${(item.tags||[]).length?`<div class="tags">${item.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+renderReels();
+</script>
+</body>
+</html>
