@@ -138,6 +138,57 @@ h1 em{color:var(--cream);font-style:italic;font-weight:500}
 .video-wrap{width:340px;max-width:100%;position:relative;border-radius:14px;overflow:hidden;background:#000;margin:0 auto}
 .video-wrap::before{content:'';display:block;padding-bottom:177.78%}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;display:block}
+.video-preview{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  padding:0;
+  border:0;
+  cursor:pointer;
+  overflow:hidden;
+  background:linear-gradient(145deg,#24131a,#101820);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.video-preview img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .35s ease;
+}
+.video-preview:hover img{transform:scale(1.035)}
+.video-preview::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.24),rgba(0,0,0,.04));
+}
+.video-play{
+  position:relative;
+  z-index:1;
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(212,162,76,.94);
+  color:#2a0710;
+  font-size:27px;
+  padding-left:4px;
+  box-shadow:0 5px 22px rgba(0,0,0,.28);
+  transition:transform .2s ease,background .2s ease;
+}
+.video-preview:hover .video-play{
+  transform:scale(1.08);
+  background:#f0cf8a;
+}
+.video-preview.is-loading .video-play{opacity:.7}
+.video-preview img.thumb-failed{display:none}
 .work-info{min-width:0;padding:6px 10px}
 .work-info h3{font-size:1.7rem;color:var(--gold2);margin-bottom:6px}
 .work-info p{color:var(--muted);font-size:.92rem}
@@ -231,12 +282,12 @@ const EVENTS=["🌼 Haldi","🪔 Mehendi","🎶 Sangeet","🐎 Baraat","🔥 Phe
 
 /* Vimeo reels — v = Vimeo video ID. Add t (title), c (caption) and tags whenever you like */
 const PORTFOLIO=[
+  {v:"1258558619",t:"Capturing raw emotions",c:"",tags:[]},
+  {v:"1258558330",t:"Vidai ke Pal",c:"",tags:[]},    
   {v:"1258558556",t:"Capturing the Grand celebration",c:"",tags:[]},
   {v:"1258558614",t:"The essence of bride",c:"",tags:[]},
-  {v:"1258558330",t:"Vidai ke Pal",c:"",tags:[]},    
   {v:"1258558858",t:"Celebration of Us",c:"",tags:[]},
-  {v:"1258558619",t:"Capturing raw emotions",c:"",tags:[]},
-  {v:"1258558174",t:"Celebration of Us",c:"",tags:[]},
+  {v:"1258558174",t:"Together is better",c:"",tags:[]},
   {v:"1258558021",t:"Mehandi revel",c:"",tags:[]},
   {v:"1258558143",t:"Decor is the main character",c:"",tags:[]},
   {v:"1258558018",t:"Introducing Groom squad",c:"",tags:[]},
@@ -352,21 +403,27 @@ document.getElementById("emailLink").href = `mailto:${PROFILE.email}`;
 document.getElementById("waLink").href    = PROFILE.whatsapp;
 document.getElementById("igLink").href    = PROFILE.instagram;
 
-/* ── reels ── */
+/* ── reels with Vimeo thumbnail previews ── */
 function renderReels(){
   const el = document.getElementById("workList");
-  if(!PORTFOLIO.length){ el.innerHTML = `<div class="empty">Wedding reels coming soon ✨</div>`; return; }
-  el.innerHTML = PORTFOLIO.map(item=>`
+  if(!PORTFOLIO.length){
+    el.innerHTML = `<div class="empty">Wedding reels coming soon ✨</div>`;
+    return;
+  }
+
+  el.innerHTML = PORTFOLIO.map((item,index)=>`
     <div class="work-card">
       <div class="work-grid">
         <div class="video-wrap">
-          <iframe
-            data-src="https://player.vimeo.com/video/${item.v}?title=0&byline=0&portrait=0&color=d4a24c&loop=1"
-            src="about:blank"
-            loading="lazy"
-            title="${item.t || 'Big Fat Reels wedding video'}"
-            allow="fullscreen; picture-in-picture"
-            allowfullscreen></iframe>
+          <button
+            class="video-preview"
+            type="button"
+            data-vimeo-id="${item.v}"
+            data-video-title="${String(item.t || 'Big Fat Reels wedding video').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"
+            aria-label="Play ${String(item.t || 'wedding video').replace(/"/g,'&quot;')}"
+          >
+            <span class="video-play" aria-hidden="true">▶</span>
+          </button>
         </div>
         <div class="work-info">
           <h3>${item.t}</h3>
@@ -377,35 +434,83 @@ function renderReels(){
     </div>`).join("");
 }
 
+/* Ask Vimeo for its official thumbnail only when a preview approaches the screen. */
+async function loadVimeoThumbnail(button){
+  if(button.dataset.thumbnailRequested) return;
+  button.dataset.thumbnailRequested = "true";
+
+  const videoId = button.dataset.vimeoId;
+  const videoUrl = `https://vimeo.com/${encodeURIComponent(videoId)}`;
+  const endpoint = `https://vimeo.com/api/oembed.json?url=${encodeURIComponent(videoUrl)}&width=640`;
+
+  try{
+    const response = await fetch(endpoint);
+    if(!response.ok) throw new Error(`Vimeo thumbnail request failed: ${response.status}`);
+    const data = await response.json();
+
+    if(!data.thumbnail_url) throw new Error("Vimeo did not return a thumbnail.");
+
+    const image = document.createElement("img");
+    image.src = data.thumbnail_url;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error",()=>{
+      image.classList.add("thumb-failed");
+      button.classList.add("thumbnail-unavailable");
+    },{once:true});
+
+    button.prepend(image);
+    button.dataset.thumbnailReady = "true";
+  }catch(error){
+    console.warn(`Could not load Vimeo thumbnail for ${videoId}:`,error);
+    button.classList.add("thumbnail-unavailable");
+  }
+}
+
+/* Clicking a thumbnail creates just that video's Vimeo player. */
+function playVimeoPreview(button){
+  if(button.dataset.playerLoaded) return;
+  button.dataset.playerLoaded = "true";
+
+  const videoId = button.dataset.vimeoId;
+  const title = button.dataset.videoTitle || "Big Fat Reels wedding video";
+  const frame = document.createElement("iframe");
+
+  frame.src = `https://player.vimeo.com/video/${encodeURIComponent(videoId)}?title=0&byline=0&portrait=0&color=d4a24c&loop=1&autoplay=1`;
+  frame.title = title;
+  frame.loading = "eager";
+  frame.allow = "autoplay; fullscreen; picture-in-picture";
+  frame.allowFullscreen = true;
+
+  const wrap = button.parentElement;
+  button.remove();
+  wrap.appendChild(frame);
+}
+
 renderReels();
 
-/* Load Vimeo players only when a reel is close to entering the viewport.
-   This avoids loading all portfolio videos at once. */
-const lazyVimeoFrames = document.querySelectorAll("iframe[data-src]");
+const vimeoPreviews = document.querySelectorAll(".video-preview");
 
-if ("IntersectionObserver" in window) {
-  const vimeoObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const frame = entry.target;
-        frame.src = frame.dataset.src;
-        frame.removeAttribute("data-src");
-        observer.unobserve(frame);
+vimeoPreviews.forEach(button=>{
+  button.addEventListener("click",()=>playVimeoPreview(button));
+});
+
+if("IntersectionObserver" in window){
+  const thumbnailObserver = new IntersectionObserver((entries,observer)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        loadVimeoThumbnail(entry.target);
+        observer.unobserve(entry.target);
       }
     });
-  }, {
-    rootMargin: "500px 0px",
-    threshold: 0.01
-  });
+  },{rootMargin:"350px 0px",threshold:0.01});
 
-  lazyVimeoFrames.forEach(frame => vimeoObserver.observe(frame));
-} else {
-  /* Fallback for older browsers: native lazy loading. */
-  lazyVimeoFrames.forEach(frame => {
-    frame.src = frame.dataset.src;
-    frame.removeAttribute("data-src");
-  });
+  vimeoPreviews.forEach(button=>thumbnailObserver.observe(button));
+}else{
+  vimeoPreviews.forEach(loadVimeoThumbnail);
 }
+
 </script>
 </body>
 </html>
