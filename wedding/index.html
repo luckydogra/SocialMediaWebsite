@@ -7,6 +7,8 @@
 <meta name="description" content="Wedding reels for big fat Indian weddings — Haldi, Mehendi, Sangeet, Pheras and more.">
 <link rel="icon" type="image/webp" href="big-fat-reels-logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://i.vimeocdn.com" crossorigin>
 <style>
 :root{
   --bg:#2a0710;            /* deep maroon */
@@ -358,8 +360,13 @@ function renderReels(){
     <div class="work-card">
       <div class="work-grid">
         <div class="video-wrap">
-          <iframe src="https://player.vimeo.com/video/${item.v}?title=0&byline=0&portrait=0&color=d4a24c&loop=1"
-            allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <iframe
+            data-src="https://player.vimeo.com/video/${item.v}?title=0&byline=0&portrait=0&color=d4a24c&loop=1"
+            src="about:blank"
+            loading="lazy"
+            title="${item.t || 'Big Fat Reels wedding video'}"
+            allow="fullscreen; picture-in-picture"
+            allowfullscreen></iframe>
         </div>
         <div class="work-info">
           <h3>${item.t}</h3>
@@ -371,6 +378,34 @@ function renderReels(){
 }
 
 renderReels();
+
+/* Load Vimeo players only when a reel is close to entering the viewport.
+   This avoids loading all portfolio videos at once. */
+const lazyVimeoFrames = document.querySelectorAll("iframe[data-src]");
+
+if ("IntersectionObserver" in window) {
+  const vimeoObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const frame = entry.target;
+        frame.src = frame.dataset.src;
+        frame.removeAttribute("data-src");
+        observer.unobserve(frame);
+      }
+    });
+  }, {
+    rootMargin: "500px 0px",
+    threshold: 0.01
+  });
+
+  lazyVimeoFrames.forEach(frame => vimeoObserver.observe(frame));
+} else {
+  /* Fallback for older browsers: native lazy loading. */
+  lazyVimeoFrames.forEach(frame => {
+    frame.src = frame.dataset.src;
+    frame.removeAttribute("data-src");
+  });
+}
 </script>
 </body>
 </html>
